@@ -1,3 +1,6 @@
+
+import Alpine from 'alpinejs';
+
 document.addEventListener('DOMContentLoaded', () => {
     const menuToggle = document.querySelector('.menu-toggle');
     const navList = document.querySelector('.site-nav__list');
@@ -7,4 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
             navList.classList.toggle('is-open');
         });
     }
+    window.Alpine = Alpine;
+    Alpine.start();
 });

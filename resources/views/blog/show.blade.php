@@ -60,15 +60,24 @@
         </div>
 
         <div class="container" style="margin-bottom: 2rem;">
-            <div class="article-featured-image">
-                @if($article->featured_image)
+            @if($article->before_image && $article->after_image)
+            <div class="my-8">
+                <x-before-after-slider :before="asset('storage/' . $article->before_image)" :after="asset('storage/' . $article->after_image)" />
+                </div>
+                @elseif ($article->featured_image)
+                <div class="article-featured-image">
+
+
+
                     <img src="{{ asset('storage/' . $article->featured_image) }}" alt="{{ $article->title }}" itemprop="image"
                         style="width:100%;height:100%;object-fit:cover;">
                 @else
                     <div class="card__image--placeholder" style="height:100%;font-size:2rem;">{{ $article->category->name }}
                     </div>
+
+
+                </div>
                 @endif
-            </div>
         </div>
 
         <div class="container">

@@ -14,7 +14,8 @@ class Article extends Model
     use HasFactory;
 
     protected $fillable = [
-        'title', 'slug', 'excerpt', 'content', 'featured_image',
+        'title', 'slug', 'excerpt', 'content', 'featured_image', 'before_image',
+        'after_image',
         'author_id', 'category_id', 'reading_time', 'status',
         'is_featured', 'is_trending', 'meta_title', 'meta_description',
         'views', 'published_at', 'content_updated_at',

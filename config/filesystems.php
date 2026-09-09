@@ -40,8 +40,10 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => '/home/u807825412/app-storage/public',
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            // 'root' => '/home/u807825412/app-storage/public',
+            // 'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            'root' => env('PUBLIC_STORAGE_PATH') ?: storage_path('app/public'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/') . '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

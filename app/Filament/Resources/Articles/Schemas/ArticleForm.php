@@ -16,7 +16,6 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Str;
 
-
 class ArticleForm
 {
     public static function configure(Schema $schema): Schema
@@ -55,6 +54,19 @@ class ArticleForm
                     HeadingIdPlugin::make(),
                 ]),
                 FileUpload::make('featured_image')->image()->disk('public')->directory('articles')->columnSpanFull(),
+
+                FileUpload::make('before_image')
+                    ->image()
+                    ->disk('public')
+                    ->directory('articles/before-after')
+                    ->nullable()
+                    ->helperText('Optional — pair with "After" image to show a before/after slider on the article.'),
+
+                FileUpload::make('after_image')
+                    ->image()
+                    ->disk('public')
+                    ->directory('articles/before-after')
+                    ->nullable(),
             ])->columnSpanFull(),
 
             Section::make('Classification')->schema([
