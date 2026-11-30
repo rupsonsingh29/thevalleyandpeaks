@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Enums\UserRole;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -29,12 +30,24 @@ class User extends Authenticatable implements FilamentUser
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => UserRole::class,
         ];
     }
 
+
+     public function isSuperAdmin(): bool
+    {
+        return $this->role === UserRole::SuperAdmin;
+    }
+
+    // public function canAccessPanel(Panel $panel): bool
+    // {
+    //     return true; // or: return $this->is_admin;
+    // }
+
     public function canAccessPanel(Panel $panel): bool
     {
-        return true; // or: return $this->is_admin;
+        return in_array($this->role, [UserRole::SuperAdmin, UserRole::SubAdmin], true);
     }
 
     public function getTimezone(): string
