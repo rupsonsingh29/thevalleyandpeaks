@@ -20,7 +20,8 @@ class CategoryForm
                     ->required()
                     ->live(onBlur: true)
                     ->afterStateUpdated(fn ($state, callable $set) => $set('slug', Str::slug($state))),
-                TextInput::make('slug')->required()->unique(ignoreRecord: true),
+                TextInput::make('slug')->required()->unique(ignoreRecord: true)->disabled()
+                    ->dehydrated(),
                 Select::make('type')->options(['nepal' => 'Nepal', 'international' => 'International'])->required()->preload(),
                 Select::make('parent_id')->relationship('parent', 'name')->searchable()->preload(),
                 Textarea::make('description')->rows(3)->columnSpanFull(),

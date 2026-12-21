@@ -19,7 +19,8 @@ class AuthorForm
                     ->required()
                     ->live(onBlur: true)
                     ->afterStateUpdated(fn ($state, callable $set) => $set('slug', Str::slug($state))),
-                TextInput::make('slug')->required()->unique(ignoreRecord: true),
+                TextInput::make('slug')->required()->unique(ignoreRecord: true)->disabled()
+                    ->dehydrated(),
                 TextInput::make('email')->email(),
                 TextInput::make('title'),
                 Textarea::make('bio')->rows(4)->columnSpanFull(),

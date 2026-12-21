@@ -24,7 +24,8 @@ class DestinationForm
                     ->required()
                     ->live(onBlur: true)
                     ->afterStateUpdated(fn ($state, callable $set) => $set('slug', Str::slug($state))),
-                TextInput::make('slug')->required()->unique(ignoreRecord: true),
+                TextInput::make('slug')->required()->unique(ignoreRecord: true)->disabled()
+                    ->dehydrated(),
                 Select::make('type')->options(['nepal' => 'Nepal', 'international' => 'International'])->required()->live(),
                 Select::make('nepal_type')
                     ->options([
