@@ -26,7 +26,8 @@ class ArticleForm
                     ->required()
                     ->live(onBlur: true)
                     ->afterStateUpdated(fn ($state, callable $set) => $set('slug', Str::slug($state))),
-                TextInput::make('slug')->required()->unique(ignoreRecord: true),
+                TextInput::make('slug')->required()->unique(ignoreRecord: true)->disabled()
+                    ->dehydrated(),
                 Textarea::make('excerpt')->rows(3)->columnSpanFull(),
                 RichEditor::make('content')->required()->columnSpanFull()->toolbarButtons([
                     'bold',
