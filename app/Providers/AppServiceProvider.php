@@ -40,6 +40,35 @@ class AppServiceProvider extends ServiceProvider
     ')
         );
 
+        FilamentView::registerRenderHook(
+            PanelsRenderHook::HEAD_END,
+            fn () => new HtmlString('
+        <style>
+            /* Table scrolls inside the viewport, so the horizontal
+               scrollbar stays pinned at the bottom of the screen */
+            .fi-ta-content-ctn,
+            .fi-ta-content {
+                max-height: calc(100vh - 18rem);
+                overflow: auto;
+            }
+
+            /* Keep column headers visible while scrolling down */
+            .fi-ta-table thead th,
+            .fi-ta-header-cell {
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                background-color: var(--gray-50);
+            }
+
+            .dark .fi-ta-table thead th,
+            .dark .fi-ta-header-cell {
+                background-color: var(--gray-900);
+            }
+        </style>
+    ')
+        );
+
         DateTimePicker::configureUsing(function (DateTimePicker $component): void {
             $component->timezone(session('timezone', config('app.timezone')));
         });
