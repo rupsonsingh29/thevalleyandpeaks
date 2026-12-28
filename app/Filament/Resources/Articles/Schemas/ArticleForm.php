@@ -81,6 +81,11 @@ class ArticleForm
                 DateTimePicker::make('published_at')
                     ->timezone('Asia/Kathmandu')
                     ->native(false),
+                DateTimePicker::make('scheduled_at')
+                    ->label('Schedule for')
+                    ->seconds(false)
+                    ->timezone('Asia/Kathmandu') // change if you schedule in another timezone
+                    ->helperText('Leave empty to use the publish date.'),
                 DateTimePicker::make('content_updated_at'),
             ])->columnSpanFull(),
 

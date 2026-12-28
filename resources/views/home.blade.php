@@ -3,7 +3,7 @@
 @section('title', 'The Valley & Peaks | Travel Guides from Nepal & Beyond')
 
 @section('content')
-<section class="hero" style="background-image: url('{{ asset('image/hero.jpg') }}')">
+<section class="hero" style="background-image: url('{{ asset('image/hero-image.jpeg') }}')">
     <div class="container">
         <div class="hero__content">
             
