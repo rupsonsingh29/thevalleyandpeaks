@@ -28,13 +28,13 @@ class ArticlesTable
                 IconColumn::make('is_featured')->boolean(),
                 IconColumn::make('is_trending')->boolean(),
                 TextColumn::make('views')->sortable(),
-                TextColumn::make('published_at')->dateTime()->sortable(),
-                TextColumn::make('scheduled_at')->dateTime()->sortable(),
-                TextColumn::make('created_at')->dateTime()->sortable(),
+                TextColumn::make('published_at')->dateTime()->sortable()->timezone('Asia/Kathmandu'),
+                TextColumn::make('scheduled_at')->dateTime()->sortable()->timezone('Asia/Kathmandu'),
+                TextColumn::make('created_at')->dateTime()->sortable()->timezone('Asia/Kathmandu'),
             ])
             ->defaultSort('scheduled_at', 'desc')
             ->filters([
-                SelectFilter::make('status')->options(['draft' => 'Draft', 'published' => 'Published']),
+                SelectFilter::make('status')->options(['draft' => 'Draft', 'published' => 'Published', 'scheduled' => 'Scheduled']),
                 SelectFilter::make('category')->relationship('category', 'name'),
             ])
             ->recordActions([EditAction::make()])

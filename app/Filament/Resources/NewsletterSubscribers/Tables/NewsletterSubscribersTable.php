@@ -16,7 +16,7 @@ class NewsletterSubscribersTable
             ->columns([
                 TextColumn::make('email')->searchable()->sortable(),
                 // TextColumn::make('name'),
-                TextColumn::make('subscribed_at')->dateTime()->sortable(),
+                TextColumn::make('subscribed_at')->dateTime()->sortable()->timezone('Asia/Kathmandu'),
             ])
             ->defaultSort('subscribed_at', 'desc')
             ->toolbarActions([

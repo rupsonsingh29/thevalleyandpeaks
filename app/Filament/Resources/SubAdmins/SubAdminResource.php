@@ -68,7 +68,7 @@ class SubAdminResource extends Resource
             ->columns([
                 TextColumn::make('name')->searchable(),
                 TextColumn::make('email')->searchable(),
-                TextColumn::make('created_at')->dateTime()->sortable(),
+                TextColumn::make('created_at')->dateTime()->sortable()->timezone('Asia/Kathmandu'),
             ])
             ->recordActions([
                 EditAction::make(),

@@ -18,7 +18,7 @@ class ContactMessageInfolist
                 TextEntry::make('message')
                     ->columnSpanFull(),
                 TextEntry::make('created_at')
-                    ->dateTime(),
+                    ->dateTime()->timezone('Asia/Kathmandu'),
             ]);
     }
 }

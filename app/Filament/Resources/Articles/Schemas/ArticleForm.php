@@ -13,6 +13,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Str;
 
@@ -75,17 +76,31 @@ class ArticleForm
                 Select::make('category_id')->relationship('category', 'name')->required()->searchable()->preload(),
                 Select::make('destinations')->relationship('destinations', 'name')->multiple()->preload(),
                 TextInput::make('reading_time')->numeric()->default(5)->suffix('min'),
-                Select::make('status')->options(['draft' => 'Draft', 'published' => 'Published'])->required(),
+                Select::make('status')
+                    ->options(['draft' => 'Draft', 'published' => 'Published', 'scheduled' => 'Scheduled'])
+                    ->required()
+                    ->live(),
                 Toggle::make('is_featured'),
                 Toggle::make('is_trending'),
                 DateTimePicker::make('published_at')
                     ->timezone('Asia/Kathmandu')
-                    ->native(false),
+                    ->native(false)
+                    ->hidden(fn (Get $get) => $get('status') === 'scheduled'),
+
                 DateTimePicker::make('scheduled_at')
                     ->label('Schedule for')
                     ->seconds(false)
-                    ->timezone('Asia/Kathmandu') // change if you schedule in another timezone
-                    ->helperText('Leave empty to use the publish date.'),
+                    ->timezone('Asia/Kathmandu')
+                    ->visible(fn (Get $get) => $get('status') === 'scheduled')
+                    ->required(),
+                // DateTimePicker::make('published_at')
+                //     ->timezone('Asia/Kathmandu')
+                //     ->native(false),
+                // DateTimePicker::make('scheduled_at')
+                //     ->label('Schedule for')
+                //     ->seconds(false)
+                //     ->timezone('Asia/Kathmandu') // change if you schedule in another timezone
+                //     ->helperText('Leave empty to use the publish date.'),
                 DateTimePicker::make('content_updated_at'),
             ])->columnSpanFull(),
 

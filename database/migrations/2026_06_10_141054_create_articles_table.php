@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('author_id')->constrained()->cascadeOnDelete();
             $table->foreignId('category_id')->constrained()->cascadeOnDelete();
             $table->unsignedSmallInteger('reading_time')->default(5);
-            $table->enum('status', ['draft', 'published'])->default('draft');
+            $table->enum('status', ['draft', 'published',])->default('draft');
             $table->boolean('is_featured')->default(false);
             $table->boolean('is_trending')->default(false);
             $table->string('meta_title')->nullable();

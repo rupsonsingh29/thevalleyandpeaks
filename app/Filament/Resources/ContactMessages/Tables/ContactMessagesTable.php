@@ -20,7 +20,7 @@ class ContactMessagesTable
                 TextColumn::make('subject')->limit(40),
                 TextColumn::make('inquiry_type')->badge(),
                 IconColumn::make('is_read')->boolean(),
-                TextColumn::make('created_at')->dateTime()->sortable(),
+                TextColumn::make('created_at')->dateTime()->sortable()->timezone('Asia/Kathmandu'),
             ])
             ->defaultSort('created_at', 'desc')
             ->recordActions([ViewAction::make()])

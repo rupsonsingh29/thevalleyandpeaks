@@ -18,7 +18,7 @@ class Article extends Model
         'after_image',
         'author_id', 'category_id', 'reading_time', 'status',
         'is_featured', 'is_trending', 'meta_title', 'meta_description',
-        'views', 'published_at', 'content_updated_at','scheduled_at', 
+        'views', 'published_at', 'content_updated_at', 'scheduled_at',
     ];
 
     protected function casts(): array
@@ -28,20 +28,17 @@ class Article extends Model
             'is_trending' => 'boolean',
             'published_at' => 'datetime',
             'content_updated_at' => 'datetime',
-            'scheduled_at' => 'datetime', 
+            'scheduled_at' => 'datetime',
         ];
     }
 
     protected static function booted(): void
     {
         static::saving(function (Article $article) {
-            if (! $article->isDirty('scheduled_at')) {
-                return;
-            }
-
-            if ($article->scheduled_at) {
+            if ($article->status === 'scheduled' && $article->scheduled_at) {
                 $article->published_at = $article->scheduled_at;
-            } elseif ($article->published_at?->isFuture()) {
+            } elseif ($article->status === 'published'
+                && (! $article->published_at || $article->published_at->isFuture())) {
                 $article->published_at = now();
             }
         });
@@ -69,7 +66,7 @@ class Article extends Model
 
     public function scopePublished(Builder $query): Builder
     {
-        return $query->where('status', 'published')
+        return $query->whereIn('status', ['published', 'scheduled'])
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now());
     }
