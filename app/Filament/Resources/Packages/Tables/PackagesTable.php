@@ -9,6 +9,7 @@ use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Filament\Tables\Columns\TextColumn;
 
 class PackagesTable
 {
@@ -16,19 +17,20 @@ class PackagesTable
     {
         return $table
             ->columns([
-                //
+                 TextColumn::make('title')->searchable()->sortable()->limit(50),
+                
             ])
             ->filters([
                 TrashedFilter::make(),
             ])
+            ->defaultSort('updated_at', 'desc')
             ->recordActions([
                 EditAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
-                    ForceDeleteBulkAction::make(),
-                    RestoreBulkAction::make(),
+                   
                 ]),
             ]);
     }

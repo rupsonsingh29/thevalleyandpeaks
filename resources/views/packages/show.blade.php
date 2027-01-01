@@ -1,7 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
-    <section class="hero" style="padding: 3rem 0; background-image: url('{{ $package->cover_image ? Storage::disk('public')->url($package->cover_image) : asset('image/nepal-2.jpg') }}')">
+
+@php
+    $photos = collect([$package->cover_image])->merge($package->gallery ?? [])->filter()->take(5);
+    $facts = array_filter([
+        'Duration' => $package->duration_days . ' days',
+        'Difficulty' => $package->difficulty,
+        'Max altitude' => $package->max_altitude ? number_format($package->max_altitude) . ' m' : null,
+        'Group size' => $package->min_people . ' to ' . $package->max_people,
+    ]);
+@endphp
+
+    {{-- <section class="hero" style="padding: 3rem 0; background-image: url('{{ $package->cover_image ? Storage::disk('public')->url($package->cover_image) : asset('image/nepal-2.jpg') }}')">
         <div class="container">
             <div class="hero__content">
                 <h1 class="hero__title">{{ $package->title }}</h1>
@@ -12,7 +23,31 @@
                 </p>
             </div>
         </div>
-    </section>
+    </section> --}}
+
+    <section class="pk pk-top">
+    <div class="container">
+        <h1>{{ $package->title }}</h1>
+        <p class="pk-muted">{{ $package->destination }}</p>
+
+        @if ($photos->isNotEmpty())
+            <div class="pk-mosaic pk-mosaic--{{ $photos->count() }}">
+                @foreach ($photos as $photo)
+                    <img src="{{ Storage::disk('public')->url($photo) }}" alt="{{ $package->title }}, photo {{ $loop->iteration }}">
+                @endforeach
+            </div>
+        @endif
+
+        <dl class="pk-facts">
+            @foreach ($facts as $label => $value)
+                <div>
+                    <dt>{{ $label }}</dt>
+                    <dd>{{ $value }}</dd>
+                </div>
+            @endforeach
+        </dl>
+    </div>
+</section>
 
     <section class="section pk">
         <div class="container pk-layout">

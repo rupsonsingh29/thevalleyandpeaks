@@ -18,6 +18,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Hash;
+use UnitEnum;
 
 class SubAdminResource extends Resource
 {
@@ -28,6 +29,8 @@ class SubAdminResource extends Resource
     protected static ?string $pluralModelLabel = 'Sub Admins';
 
     protected static ?string $slug = 'sub-admins';
+
+    protected static string | UnitEnum | null $navigationGroup = 'Settings';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;
 

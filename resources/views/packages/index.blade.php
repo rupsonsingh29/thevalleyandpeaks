@@ -1,14 +1,21 @@
 @extends('layouts.app')
 
 @section('content')
-    <section class="hero" style="padding: 3rem 0; background-image: url('{{ asset('image/nepal-2.jpg') }}')">
-        <div class="container">
-            <div class="hero__content">
-                <h1 class="hero__title">Travel Packages</h1>
-                <p class="hero__subtitle">Guided trips with day-by-day plans and set departure dates.</p>
-            </div>
+   <section class="pk pk-head">
+    <div class="container pk-head__grid">
+        <div>
+            <h1>Find your next trail</h1>
+            <p>Guided trips with day-by-day plans and set departure dates.</p>
         </div>
-    </section>
+        <div class="pk-ridge">
+            @foreach ($packages->whereNotNull('cover_image')->take(3) as $item)
+                <a href="{{ route('packages.show', $item) }}">
+                    <img src="{{ Storage::disk('public')->url($item->cover_image) }}" alt="{{ $item->title }}">
+                </a>
+            @endforeach
+        </div>
+    </div>
+</section>
 
     <section class="section pk">
         <div class="container">

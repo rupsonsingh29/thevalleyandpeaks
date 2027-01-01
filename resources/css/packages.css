@@ -57,3 +57,35 @@
 .pk-btn:hover { background: var(--pk-accent-dark); }
 .pk-success { margin-top: 1rem; padding: .85rem; border-radius: 10px; background: #e3f1ea; }
 .pk-error { color: #a33a2b; font-size: .9rem; }
+
+.pk-head { padding: 7rem 0 2rem; background: var(--color-bg, #f5f3ef); }
+.pk-head__grid { display: grid; gap: 2.5rem; align-items: end; }
+.pk-head h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.05; }
+.pk-head p { margin-top: 1rem; max-width: 32rem; color: var(--color-muted, #6b6b6b); }
+.pk-ridge { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; align-items: end; height: 320px; }
+.pk-ridge a { height: 70%; }
+.pk-ridge a:nth-child(2) { height: 100%; }
+.pk-ridge a:nth-child(3) { height: 55%; }
+.pk-ridge img { width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 12px 12px; }
+@media (min-width: 900px) { .pk-head__grid { grid-template-columns: 1fr 1fr; } }
+
+.pk-top { padding-top: 7rem; }
+.pk-top h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.1; }
+.pk-mosaic { display: grid; gap: .5rem; margin-top: 1.5rem; border-radius: 0px; overflow: hidden; }
+.pk-mosaic img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.pk-mosaic img:first-child { height: 280px; }
+.pk-mosaic img:not(:first-child) { display: none; }
+
+@media (min-width: 800px) {
+    .pk-mosaic { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, 220px); }
+    .pk-mosaic img:first-child { grid-row: span 2; height: 100%; }
+    .pk-mosaic img:not(:first-child) { display: block; }
+    .pk-mosaic--1 img:first-child { grid-column: 1 / -1; }
+    .pk-mosaic--2 img:nth-child(2) { grid-column: span 2; grid-row: span 2; }
+    .pk-mosaic--3 img:not(:first-child) { grid-column: span 2; }
+    .pk-mosaic--4 img:nth-child(2) { grid-column: span 2; }
+}
+
+.pk-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.5rem; padding: 1.25rem 0; border-block: 1px solid var(--pk-line); }
+.pk-facts dt { font-size: .85rem; color: var(--color-muted, #6b6b6b); }
+.pk-facts dd { margin-top: .25rem; font-size: 1.15rem; font-weight: 700; }
