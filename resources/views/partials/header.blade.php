@@ -238,6 +238,12 @@
                     </div>
                 </li>
 
+                {{-- packages --}}
+                 <li>
+                    <a href="{{ route('packages.index') }}" 
+                    class="site-nav__link ">Packages</a>
+                </li>
+                
 
                 {{-- Resources --}}
                 {{-- <li class="has-mega">
